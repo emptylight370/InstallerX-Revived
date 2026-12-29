@@ -85,7 +85,7 @@ jobs:
         # Use GITHUB_TOKEN only if strictly necessary for fetching packages
         env:
           GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GPR_KEY }}
           APP_ID: ${{ inputs.app_id }}
           VERSION_TAG: ${{ inputs.version_tag }}
         # Explicitly pass the user input to override the dynamic version in Gradle
