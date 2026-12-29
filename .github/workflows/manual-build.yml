@@ -54,8 +54,9 @@ jobs:
         env:
           VERSION_TAG: ${{ inputs.version_tag }}
         run: |
-          if ! [[ "$VERSION_TAG" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
-            echo "::error::Version tag must look like 26.03 or 26.03.01, got: $VERSION_TAG"
+          # Accept stable style (26.03 / 26.03.01) or preview style (26.12.02dca3c)
+          if ! [[ "$VERSION_TAG" =~ ^([0-9]+\.[0-9]+(\.[0-9]+)?|[0-9]+\.[0-9]+\.[a-f0-9]{7,})$ ]]; then
+            echo "::error::Version tag must look like 26.03, 26.03.01 or 26.12.02dca3c, got: $VERSION_TAG"
             exit 1
           fi
 
